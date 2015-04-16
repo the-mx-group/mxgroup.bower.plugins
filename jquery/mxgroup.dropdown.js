@@ -63,6 +63,10 @@
 					e.stopImmediatePropagation();
 					$menu.markSelectedMenuItem($menuItem, settings[e.type]);
 				});
+
+			$(document).on("click", function() {
+				$menu.markSelectedMenuItem(null, settings.click);
+			});
 		});
 
 		return this;
