@@ -212,36 +212,6 @@ angular.module("MxGroup.Shared")
 	}]);
 
 angular.module("MxGroup.Shared")
-	.directive("ngModel", function() {
-		return {
-			priority: -1, // Adjust the priority so that this runs earlier than the built in ngModel.
-			restrict: "ECMA",
-			require: "ngModel",
-			compile: function(tElement, tAttrs) {
-				var originalValue;
-				if(tElement.is(":checkbox"))
-					originalValue = tElement.is(":checked");
-				else originalValue = tElement.val() || tElement.text();
-
-				if(originalValue === tAttrs.placeholder)
-					originalValue = undefined;
-
-				return {
-					pre: function(scope, element, attrs, ctrl) {
-						var bootstrapValue = scope.$eval(attrs.ngModel);
-						if(bootstrapValue !== undefined)
-							ctrl.$setViewValue(bootstrapValue);
-						else if(originalValue !== undefined)
-							ctrl.$setViewValue(originalValue);
-
-						ctrl.$setPristine(true);
-					}
-				}
-			}
-		}
-	});
-
-angular.module("MxGroup.Shared")
 	.directive("mxToggle", function() {
 		return {
 			link: function(scope, elem, attrs, ctrl) {
