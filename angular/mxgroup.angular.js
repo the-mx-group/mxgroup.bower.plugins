@@ -102,16 +102,11 @@ angular.module("MxGroup.Shared")
 			restrict: "E",
 			require: "form",
 			compile: function(tElement, tAttrs) {
-				var blurSelector = "[ng-model]:input";
 				tElement.attr("novalidate", "");
 
 				return {
 					pre: function(scope, elem, attrs, ctrl) {
 						elem
-							.on("blur", blurSelector + ":not(:file)", function() {
-								triggerBlur.call(this);
-								scope.$apply();
-							})
 							.on("submit", function(e) {
 								// Prevent submission if no action is defined
 								if(tAttrs.action === undefined)
@@ -129,7 +124,6 @@ angular.module("MxGroup.Shared")
 								ctrl.$submitted = true;
 								ctrl.$submitting = true;
 								elem.addClass("ng-submitted");
-								elem.find(blurSelector).each(triggerBlur);
 								elem.find(":file[required]").each(function() {
 									var hasValue = ($(this).val() !== "");
 									$(this).controller("ngModel")
@@ -176,7 +170,6 @@ angular.module("MxGroup.Shared")
 							},
 							reset: function() {
 								elem.removeClass("ng-submitted");
-								elem.find(blurSelector).each(resetBlur);
 								ctrl.$setPristine(true);
 								ctrl.$submitted = false;
 								ctrl.$submitting = false;
