@@ -188,27 +188,6 @@ angular.module("MxGroup.Shared")
 				}
 			}
 		}
-
-		function toggleBlur($input, enableBlurred) {
-			$input.toggleClass("ng-blurred", enableBlurred)
-				.controller("ngModel")
-				.$blurred = enableBlurred;
-		}
-		function resetBlur() {
-			var $input = $(this);
-			toggleBlur($input, false);
-		}
-		function triggerBlur() {
-			var $input = $(this);
-			toggleBlur($input, true);
-
-			// Fix for autocomplete issues, only apply to textboxes
-			var controller = $input.controller("ngModel");
-			if($input.is(":text") && controller.$pristine) {
-				var value = $input.val();
-				controller.$setViewValue(value);
-			}
-		}
 	}]);
 
 angular.module("MxGroup.Shared")
@@ -308,7 +287,7 @@ angular.module("MxGroup.Shared")
 
 angular.module("MxGroup.Shared")
 	.directive("mxValidationMessage", ["$compile", function($compile) {
-		var wrapperShowTemplate = "<%= formName %>['<%= fieldName %>'].$invalid && (<%= formName %>['<%= fieldName %>'].$blurred || <%= formName %>['<%= fieldName %>'].$submitted)";
+		var wrapperShowTemplate = "<%= formName %>['<%= fieldName %>'].$invalid && (<%= formName %>['<%= fieldName %>'].$touched || <%= formName %>['<%= fieldName %>'].$submitted)";
 		var messageShowTemplate = "<%= formName %>['<%= fieldName %>'].$error.<%= errorName %>";
 
 		return {
