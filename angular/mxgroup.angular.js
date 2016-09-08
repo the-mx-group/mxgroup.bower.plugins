@@ -280,7 +280,7 @@ angular.module("MxGroup.Shared")
 
 angular.module("MxGroup.Shared")
 	.directive("mxValidationMessage", ["$compile", function($compile) {
-		var wrapperShowTemplate = "<%= formName %>['<%= fieldName %>'].$invalid && (<%= formName %>['<%= fieldName %>'].$touched || <%= formName %>['<%= fieldName %>'].$submitted)";
+		var wrapperShowTemplate = "<%= formName %>['<%= fieldName %>'].$invalid && (<%= formName %>['<%= fieldName %>'].$touched || <%= formName %>.$submitted)";
 		var messageShowTemplate = "<%= formName %>['<%= fieldName %>'].$error.<%= errorName %>";
 
 		return {
