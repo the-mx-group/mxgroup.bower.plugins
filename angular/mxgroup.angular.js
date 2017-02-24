@@ -214,7 +214,7 @@ angular.module("MxGroup.Shared")
 
 				elem.on("click", function(e) {
 					var $target = angular.element(e.target);
-					if($target.is(elem))
+					if($target.is(elem) || $(elem).has($target).length)
 						e.stopPropagation();
 
 					toggles.forEach(function(toggle) {
