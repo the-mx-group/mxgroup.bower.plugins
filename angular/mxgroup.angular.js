@@ -213,9 +213,7 @@ angular.module("MxGroup.Shared")
 				var toggles = attrs.mxTogglerFor.split(",");
 
 				elem.on("click", function(e) {
-					var $target = angular.element(e.target);
-					if($target.is(elem) || $(elem).has($target).length)
-						e.stopPropagation();
+					e.stopPropagation();
 
 					toggles.forEach(function(toggle) {
 						var action = "toggle";
